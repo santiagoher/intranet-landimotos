@@ -37,6 +37,14 @@ export interface Resumen {
 }
 export interface Filtros { factura?: string; cpm?: string; proveedor_id?: string; encargado_id?: string; encargado_persona_id?: string; mesa_id?: string; estado?: string; desde?: string; hasta?: string }
 export interface Detalle { registro: Revision; observaciones: Observacion[]; historial: Movimiento[] }
+export function tiempoLaboral(segundos: number) {
+  const totalMinutos = Math.round(segundos / 60)
+  const horas = Math.floor(totalMinutos / 60)
+  const minutos = totalMinutos % 60
+  if (horas === 0) return minutos + ' min'
+  return minutos ? horas + ' h ' + minutos + ' min' : horas + ' h'
+}
+
 export function fecha(value: string | null) {
   return value ? new Intl.DateTimeFormat('es-CO', {timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short'}).format(new Date(value)) : '—'
 }
