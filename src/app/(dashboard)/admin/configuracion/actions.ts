@@ -54,3 +54,4 @@ export async function deleteConfiguracion(id: string) {
   revalidatePath('/despachos')
   return { success: true }
 }
+

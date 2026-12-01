@@ -82,3 +82,11 @@ export async function notificacionesCompras(): Promise<Notificacion[]> {
   if (error) throw new ComprasError('No se pudieron cargar las notificaciones.',503)
   return data as Notificacion[]
 }
+
+export async function dashboardCompras(filtros: Filtros): Promise<import('./types').DashboardCompras> {
+  await requireCompras(true)
+  const db = await createClient()
+  const { data, error } = await db.rpc('compras_dashboard', { p_filtros: filtros })
+  if (error || !data) throw new ComprasError('No se pudo cargar el resumen por mesa y proveedor.', 503)
+  return data
+}

@@ -48,3 +48,8 @@ export function tiempoLaboral(segundos: number) {
 export function fecha(value: string | null) {
   return value ? new Intl.DateTimeFormat('es-CO', {timeZone: 'America/Bogota', dateStyle: 'medium', timeStyle: 'short'}).format(new Date(value)) : '—'
 }
+
+export interface DashboardCompras {
+  mesas: { mesa_id: number; asignadas: number; revisadas: number; articulos: number; sin_cantidad: number }[]
+  proveedores: { proveedor_id: string; nombre: string; facturas: number }[]
+}
