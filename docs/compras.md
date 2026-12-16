@@ -8,7 +8,7 @@ necesita `compras` en `perfiles.modulos_permitidos`; puede administrar exclusiva
 este módulo si aparece activo en `compras_administradores`. Este permiso no concede
 administración global ni acceso a otros módulos.
 
-Desde el cambio autorizado del 17 de noviembre, los cuatro encargados comparten
+Los encargados de registro comparten
 una cuenta. `compras_encargados` representa sus nombres y mesas; `encargado_id`
 conserva el UUID real de la cuenta y `encargado_persona_id` identifica la persona
 asignada. La identidad de cada acción sigue siendo la cuenta autenticada: no se
@@ -79,7 +79,7 @@ Para comenzar:
 1. Publicar la versión de la aplicación que contiene estas rutas.
 2. Camilo ingresa con `admincompras@gmail.com` y configura las mesas desde
    Gestión administrativa → Equipo y mesas de Compras (`/compras/equipo`).
-   Ángel Pachón, Holman Rojas, Juan Carlos Mosquera y Nelson Pérez comparten
+   Ángel Pachón, Holman Rojas, Juan Carlos Mosquera, Nelson Pérez y Manolo Vega comparten
    `registrocompras@gmail.com`, según la decisión expresa del usuario.
 3. Como Admin, abrir Compras → Registros → Nueva revisión, agregar los
    proveedores necesarios y crear las primeras asignaciones.
@@ -149,4 +149,4 @@ Registros, detalle, promedio de reportes y Excel usan el mismo cálculo SQL con 
 
 La migración `20261117143616_compras_numero_articulos.sql` agrega Número de artículos, obligatorio y entero positivo al crear una factura. Se conserva en el historial y aparece en registros, detalle, reportes y Excel. Los registros anteriores quedan sin cantidad registrada; los reportes distinguen esas facturas del total conocido.
 
-Camilo Pulido también pertenece al equipo de encargados con su cuenta propia. Puede configurar su mesa, asignarse facturas e iniciar, observar y finalizar sus revisiones, conservando la administración de Compras. El enlace Mis revisiones filtra sus asignaciones. El equipo tiene cinco personas: Camilo y las cuatro personas de la cuenta compartida. No se asignó una mesa inicial ni se modificaron facturas existentes.
+Camilo Pulido también pertenece al equipo de encargados con su cuenta propia. Puede configurar su mesa, asignarse facturas e iniciar, observar y finalizar sus revisiones, conservando la administración de Compras. El enlace Mis revisiones filtra sus asignaciones.

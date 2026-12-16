@@ -21,7 +21,7 @@ async function main(){
      const team=await client.from('compras_encargados').select('id,nombre,mesa_id')
      const suppliers=await client.from('compras_proveedores').select('id',{count:'exact',head:true}).not('nit','is',null)
      if(profile.error||admin.error||team.error||suppliers.error)throw Error('Verification failed for '+account.email)
-     if(profile.data.rol!=='Operativo'||profile.data.estado!=='activo'||JSON.stringify(profile.data.modulos_permitidos)!=='["compras"]'||admin.data!==(account.email==='admincompras@gmail.com')||team.data.length!==(admin.data?5:4)||suppliers.count!==69)throw Error('Unexpected permissions for '+account.email)
+     if(profile.data.rol!=='Operativo'||profile.data.estado!=='activo'||JSON.stringify(profile.data.modulos_permitidos)!=='["compras"]'||admin.data!==(account.email==='admincompras@gmail.com')||team.data.length!==(admin.data?6:5)||!team.data.some(persona=>persona.nombre==='Manolo Vega')||suppliers.count!==69)throw Error('Unexpected permissions for '+account.email)
      console.log(JSON.stringify({email:account.email,login:true,platformRole:profile.data.rol,comprasAdmin:admin.data,team:team.data.length,importedSuppliers:suppliers.count}))
      await client.auth.signOut({scope:'local'})
    }

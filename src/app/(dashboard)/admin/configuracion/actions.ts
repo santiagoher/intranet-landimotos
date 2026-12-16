@@ -55,3 +55,4 @@ export async function deleteConfiguracion(id: string) {
   return { success: true }
 }
 
+// PENDIENTE REVISION ACTION DE SUPABASE

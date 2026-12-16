@@ -15,7 +15,7 @@ insert into public.compras_administradores(perfil_id,activo)
   on conflict(perfil_id) do update set activo=true;
 insert into public.compras_encargados(perfil_id,nombre)
   select p.id,e.nombre from public.perfiles p cross join (values
-    ('Ángel Pachón'),('Holman Rojas'),('Juan Carlos Mosquera'),('Nelson Pérez')
+    ('Ángel Pachón'),('Holman Rojas'),('Juan Carlos Mosquera'),('Nelson Pérez'),('Manolo Vega')
   ) e(nombre) where lower(p.email)='registrocompras@gmail.com'
   on conflict(perfil_id,nombre) do nothing;
 insert into public.compras_encargados(perfil_id,nombre)
